@@ -94,7 +94,10 @@ def test_legacy_code_page_output_does_not_crash(monkeypatch):
 def test_action_metadata_meets_marketplace_rules():
     from pathlib import Path
 
-    text = (Path(__file__).resolve().parents[1] / "action.yml").read_text(encoding="utf-8")
-    description = next(line for line in text.splitlines() if line.startswith("description:"))
-    assert len(description.removeprefix("description:").strip()) < 125
-    assert "branding:" in text and "icon:" in text and "color:" in text
+    import yaml
+
+    meta = yaml.safe_load((Path(__file__).resolve().parents[1] / "action.yml").read_text(encoding="utf-8"))
+    assert meta["name"] == "ragtriage"
+    assert len(meta["description"]) < 125
+    assert meta["branding"]["icon"] and meta["branding"]["color"]
+    assert meta["runs"]["using"] == "composite"

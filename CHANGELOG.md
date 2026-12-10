@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] - 2026-12-11
+
+### Fixed
+- `action.yml` is valid YAML again. 0.1.2's Action metadata could not be parsed; the Python package was unaffected.
+
 ## [0.1.2] - 2026-12-11
 
 ### Fixed
@@ -29,6 +34,7 @@ All notable changes to this project are documented here. The format follows
 - MCP server (`ragtriage mcp`), Claude skill and Claude Code plugin.
 - GitHub Action with job summary, outputs and accuracy gate.
 
+[0.1.3]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.3
 [0.1.2]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.2
 [0.1.1]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.0
