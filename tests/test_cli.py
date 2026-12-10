@@ -17,7 +17,7 @@ def test_run_formats(tmp_path, demo_traces, demo_corpus, capsys):
 
     md = tmp_path / "r.md"
     assert main(["run", str(demo_traces), "-c", str(demo_corpus), "-f", "markdown", "-o", str(md)]) == 0
-    assert md.read_text().startswith("# RAG triage report")
+    assert md.read_text(encoding="utf-8").startswith("# RAG triage report")
 
 
 def test_save_all_formats_in_one_run(tmp_path, demo_traces):
@@ -37,8 +37,8 @@ def test_save_all_formats_in_one_run(tmp_path, demo_traces):
         ]
     )
     assert code == 0
-    assert json.loads(paths["json"].read_text())["summary"]["total"] == 12
-    assert "<!DOCTYPE html>" in paths["html"].read_text()
+    assert json.loads(paths["json"].read_text(encoding="utf-8"))["summary"]["total"] == 12
+    assert "<!DOCTYPE html>" in paths["html"].read_text(encoding="utf-8")
 
 
 def test_fail_under_sets_exit_code(demo_traces):
@@ -70,9 +70,22 @@ def test_skill_frontmatter_is_valid_for_claude_ai():
 
     root = Path(__file__).resolve().parents[1] / "skills"
     for skill in root.iterdir():
-        text = (skill / "SKILL.md").read_text()
+        text = (skill / "SKILL.md").read_text(encoding="utf-8")
         _, front, _ = text.split("---", 2)
         meta = dict(line.split(": ", 1) for line in front.strip().splitlines())
         assert set(meta) <= {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
         assert meta["name"] == skill.name and len(meta["name"]) <= 64
         assert len(meta["description"]) <= 200
+
+
+def test_legacy_code_page_output_does_not_crash(monkeypatch):
+    """Windows pipes default to cp1252, which cannot encode the report's bar characters."""
+    import io
+    import sys
+
+    raw = io.BytesIO()
+    legacy = io.TextIOWrapper(raw, encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", legacy)
+    assert main(["demo", "--show", "none"]) == 0
+    legacy.flush()
+    assert "█".encode() in raw.getvalue()

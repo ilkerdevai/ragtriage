@@ -15,8 +15,8 @@ def client():
 
 @pytest.fixture
 def payload(demo_traces, demo_corpus):
-    cases = [json.loads(line) for line in demo_traces.read_text().splitlines()]
-    corpus = [json.loads(line) for line in demo_corpus.read_text().splitlines()]
+    cases = [json.loads(line) for line in demo_traces.read_text(encoding="utf-8").splitlines()]
+    corpus = [json.loads(line) for line in demo_corpus.read_text(encoding="utf-8").splitlines()]
     return {"cases": cases, "corpus": corpus}
 
 
