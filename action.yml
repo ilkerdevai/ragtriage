@@ -1,5 +1,5 @@
 name: ragtriage
-description: RAG evaluation for CI. Find out why your LLM/RAG pipeline answers wrong (chunking, retrieval, ranking, generation) and gate on accuracy.
+description: RAG evaluation for CI: find out why your LLM/RAG pipeline answers wrong and fail the build when accuracy drops.
 author: ilkerdevai
 branding:
   icon: activity

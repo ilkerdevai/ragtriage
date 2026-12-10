@@ -183,7 +183,7 @@ Fail the build when RAG quality drops, with the report in the job summary:
     path: ragtriage-report.html
 ```
 
-Outputs: `accuracy`, `failed`, `json-report`. Listed on the [GitHub Marketplace](https://github.com/marketplace/actions/ragtriage). `@v0` follows the latest 0.x release; pin `@v0.1.1` for a fixed version.
+Outputs: `accuracy`, `failed`, `json-report`. Listed on the [GitHub Marketplace](https://github.com/marketplace/actions/ragtriage). `@v0` follows the latest 0.x release; pin `@v0.1.2` for a fixed version.
 
 ### MCP server: Claude, Cursor and other agents
 

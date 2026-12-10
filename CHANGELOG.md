@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-11
+
+### Fixed
+- GitHub Action description now fits the Marketplace's 125-character limit.
+
 ## [0.1.1] - 2026-12-11
 
 ### Fixed
@@ -24,5 +29,6 @@ All notable changes to this project are documented here. The format follows
 - MCP server (`ragtriage mcp`), Claude skill and Claude Code plugin.
 - GitHub Action with job summary, outputs and accuracy gate.
 
+[0.1.2]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.2
 [0.1.1]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.0

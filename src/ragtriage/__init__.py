@@ -8,7 +8,7 @@ from .judge import LLMJudge
 from .models import Case, Chunk, Diagnosis
 from .recorder import TraceRecorder, export_corpus
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "ALL_CAUSES",
