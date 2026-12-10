@@ -44,3 +44,5 @@ A failing test in `tests/test_diagnose.py` is even better.
 2. Publish a GitHub release tagged `vX.Y.Z`. The release workflow attaches the Claude skill zip,
    pushes the Docker image to GHCR and, when the repository variable `PUBLISH_TO_PYPI` is `true`,
    publishes to PyPI through trusted publishing.
+3. Tick "Publish this Action to the GitHub Marketplace" on the release, then move the major tag:
+   `git tag -f v0 vX.Y.Z && git push -f origin v0`.

@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-11
+
+### Fixed
+- Reports no longer crash on Windows consoles and pipes that use a legacy code page.
+
+### Changed
+- Clearer GitHub Action description for Marketplace search; `@v0` tag follows the latest 0.x release.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
@@ -16,4 +24,5 @@ All notable changes to this project are documented here. The format follows
 - MCP server (`ragtriage mcp`), Claude skill and Claude Code plugin.
 - GitHub Action with job summary, outputs and accuracy gate.
 
+[0.1.1]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.0

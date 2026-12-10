@@ -7,7 +7,9 @@
 
 <p align="center">
   <a href="https://github.com/ilkerdevai/ragtriage/actions/workflows/ci.yml"><img src="https://github.com/ilkerdevai/ragtriage/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB" alt="Python 3.10+">
+  <a href="https://pypi.org/project/ragtriage/"><img src="https://img.shields.io/pypi/v/ragtriage?color=f97316" alt="PyPI"></a>
+  <a href="https://github.com/marketplace/actions/ragtriage"><img src="https://img.shields.io/badge/GitHub%20Marketplace-ragtriage-2088FF?logo=githubactions&logoColor=white" alt="GitHub Marketplace"></a>
+  <img src="https://img.shields.io/pypi/pyversions/ragtriage" alt="Python versions">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/runs-offline-555" alt="Runs offline">
 </p>
@@ -169,7 +171,7 @@ Endpoints: `POST /v1/triage` (JSON), `POST /v1/triage/markdown`, `POST /v1/triag
 Fail the build when RAG quality drops, with the report in the job summary:
 
 ```yaml
-- uses: ilkerdevai/ragtriage@v0.1.0
+- uses: ilkerdevai/ragtriage@v0
   with:
     traces: eval/traces.jsonl
     corpus: eval/corpus.jsonl
@@ -181,7 +183,7 @@ Fail the build when RAG quality drops, with the report in the job summary:
     path: ragtriage-report.html
 ```
 
-Outputs: `accuracy`, `failed`, `json-report`.
+Outputs: `accuracy`, `failed`, `json-report`. Listed on the [GitHub Marketplace](https://github.com/marketplace/actions/ragtriage). `@v0` follows the latest 0.x release; pin `@v0.1.1` for a fixed version.
 
 ### MCP server: Claude, Cursor and other agents
 

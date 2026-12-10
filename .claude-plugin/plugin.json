@@ -1,6 +1,6 @@
 {
   "name": "ragtriage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find out why your RAG pipeline answered wrong: a diagnosis skill plus the ragtriage MCP server.",
   "author": { "name": "İlker Çelebi", "url": "https://github.com/ilkerdevai" },
   "homepage": "https://github.com/ilkerdevai/ragtriage",
