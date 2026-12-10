@@ -10,12 +10,12 @@
   <a href="https://pypi.org/project/ragtriage/"><img src="https://img.shields.io/pypi/v/ragtriage?color=f97316" alt="PyPI"></a>
   <a href="https://github.com/marketplace/actions/ragtriage"><img src="https://img.shields.io/badge/GitHub%20Marketplace-ragtriage-2088FF?logo=githubactions&logoColor=white" alt="GitHub Marketplace"></a>
   <img src="https://img.shields.io/pypi/pyversions/ragtriage" alt="Python versions">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+  <a href="https://github.com/ilkerdevai/ragtriage/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/runs-offline-555" alt="Runs offline">
 </p>
 
 <p align="center">
-  <img src="docs/demo.svg" alt="ragtriage report: failures by pipeline stage, a prioritised fix list and per-case explanations" width="860">
+  <img src="https://ilkerdevai.github.io/ragtriage/demo.svg" alt="ragtriage report: failures by pipeline stage, a prioritised fix list and per-case explanations" width="860">
 </p>
 
 ---
@@ -41,7 +41,7 @@ pip install ragtriage
 ragtriage demo
 ```
 
-The demo runs a small help-center RAG with one failure of every kind. Add `--show all` to see every case, or `-f html -o report.html` for a shareable report ([example](docs/example-report.html)).
+The demo runs a small help-center RAG with one failure of every kind. Add `--show all` to see every case, or `-f html -o report.html` for a shareable report ([example](https://ilkerdevai.github.io/ragtriage/example-report.html)).
 
 ## What it finds
 
@@ -60,24 +60,9 @@ Run `ragtriage causes` for the full list with fixes.
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A([Wrong answer]) --> B{Evidence in the<br/>retrieved context?}
-    B -- yes --> C{Model refused?}
-    C -- yes --> R[Refused despite evidence]
-    C -- no --> D{Ranked deep in a<br/>long context?}
-    D -- yes --> BU[Evidence buried]
-    D -- no --> E{Answer supported<br/>by the context?}
-    E -- no --> H[Unsupported answer]
-    E -- yes --> G[Misread evidence]
-    B -- no --> F{Evidence in one<br/>corpus chunk?}
-    F -- yes --> L{Keyword search ranks<br/>it in the top k?}
-    L -- yes --> LX[Exact-match miss]
-    L -- no --> V[Vocabulary mismatch]
-    F -- no --> S{Split across two<br/>neighbouring chunks?}
-    S -- yes --> CB[Chunk boundary]
-    S -- no --> M[Missing from corpus]
-```
+<p align="center">
+  <img src="https://ilkerdevai.github.io/ragtriage/assets/how-it-works.svg" alt="Decision tree: a wrong answer is traced to missing evidence, a chunk boundary, an exact-match or vocabulary retrieval miss, buried evidence, a refusal, an unsupported answer or misread evidence" width="760">
+</p>
 
 Evidence is located with normalised token matching that is strict about numbers (`60` is not `600`, `14 days` is not `14 weeks`). An independent BM25 index over your corpus acts as a second opinion on retrieval. The fix list is ordered by impact, and ties go upstream first, because a chunking fix also repairs the retrieval and generation failures it causes.
 
@@ -183,7 +168,7 @@ Fail the build when RAG quality drops, with the report in the job summary:
     path: ragtriage-report.html
 ```
 
-Outputs: `accuracy`, `failed`, `json-report`. Listed on the [GitHub Marketplace](https://github.com/marketplace/actions/ragtriage). `@v0` follows the latest 0.x release; pin `@v0.1.3` for a fixed version.
+Outputs: `accuracy`, `failed`, `json-report`. Listed on the [GitHub Marketplace](https://github.com/marketplace/actions/ragtriage). `@v0` follows the latest 0.x release; pin `@v0.1.4` for a fixed version.
 
 ### MCP server: Claude, Cursor and other agents
 
@@ -202,7 +187,7 @@ Tools: `triage_file`, `triage_cases`, `trace_format`, `list_root_causes`. Ask yo
 
 ### Claude skill and Claude Code plugin
 
-The [`diagnose-rag`](skills/diagnose-rag/SKILL.md) skill teaches Claude the full workflow: collect traces, export the corpus, run the triage, confirm the diagnosis on real cases and map each root cause to a concrete code change.
+The [`diagnose-rag`](https://github.com/ilkerdevai/ragtriage/tree/main/skills/diagnose-rag) skill teaches Claude the full workflow: collect traces, export the corpus, run the triage, confirm the diagnosis on real cases and map each root cause to a concrete code change.
 
 ```bash
 # Claude Code: skill + MCP server in one plugin
@@ -290,8 +275,8 @@ ragtriage complements metric frameworks rather than replacing them. RAGAS, DeepE
 
 ## Contributing
 
-Issues and pull requests are welcome, especially new failure patterns with a minimal example trace. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and pull requests are welcome, especially new failure patterns with a minimal example trace. See [CONTRIBUTING.md](https://github.com/ilkerdevai/ragtriage/blob/main/CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) © İlker Çelebi
+[MIT](https://github.com/ilkerdevai/ragtriage/blob/main/LICENSE) © İlker Çelebi

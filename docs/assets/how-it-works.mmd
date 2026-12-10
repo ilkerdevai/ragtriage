@@ -1,0 +1,16 @@
+flowchart TD
+    A([Wrong answer]) --> B{Evidence in the<br/>retrieved context?}
+    B -- yes --> C{Model refused?}
+    C -- yes --> R[Refused despite evidence]
+    C -- no --> D{Ranked deep in a<br/>long context?}
+    D -- yes --> BU[Evidence buried]
+    D -- no --> E{Answer supported<br/>by the context?}
+    E -- no --> H[Unsupported answer]
+    E -- yes --> G[Misread evidence]
+    B -- no --> F{Evidence in one<br/>corpus chunk?}
+    F -- yes --> L{Keyword search ranks<br/>it in the top k?}
+    L -- yes --> LX[Exact-match miss]
+    L -- no --> V[Vocabulary mismatch]
+    F -- no --> S{Split across two<br/>neighbouring chunks?}
+    S -- yes --> CB[Chunk boundary]
+    S -- no --> M[Missing from corpus]

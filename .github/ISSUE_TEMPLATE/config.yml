@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/ilkerdevai/ragtriage/discussions
+    about: Ask how to use ragtriage or share an idea in Discussions.
+  - name: Security vulnerability
+    url: https://github.com/ilkerdevai/ragtriage/security/advisories/new
+    about: Please report security issues privately.
