@@ -19,6 +19,8 @@ jobs:
         run: gh release upload "${{ github.event.release.tag_name }}" diagnose-rag-skill.zip --clobber
 
   pypi:
+    # Enable once PyPI trusted publishing is configured: set the repository variable PUBLISH_TO_PYPI=true.
+    if: vars.PUBLISH_TO_PYPI == 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

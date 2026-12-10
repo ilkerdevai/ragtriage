@@ -37,3 +37,10 @@ A failing test in `tests/test_diagnose.py` is even better.
 2. Add the decision rule in `src/ragtriage/diagnose.py`, with an explanation that names the chunks involved.
 3. Add a demo case to `src/ragtriage/demo/` and update the expected mapping in the tests.
 4. Document it in the README table and `skills/diagnose-rag/references/fix-playbook.md`.
+
+## Releasing
+
+1. Bump `__version__` in `src/ragtriage/__init__.py` and add a `CHANGELOG.md` entry.
+2. Publish a GitHub release tagged `vX.Y.Z`. The release workflow attaches the Claude skill zip,
+   pushes the Docker image to GHCR and, when the repository variable `PUBLISH_TO_PYPI` is `true`,
+   publishes to PyPI through trusted publishing.
