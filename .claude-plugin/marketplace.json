@@ -1,0 +1,17 @@
+{
+  "name": "ragtriage",
+  "owner": {
+    "name": "İlker Çelebi",
+    "url": "https://github.com/ilkerdevai"
+  },
+  "metadata": {
+    "description": "ragtriage: diagnose why RAG pipelines answer wrong."
+  },
+  "plugins": [
+    {
+      "name": "ragtriage",
+      "source": "./",
+      "description": "Find out why your RAG pipeline answered wrong: a diagnosis skill plus the ragtriage MCP server."
+    }
+  ]
+}

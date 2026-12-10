@@ -1,0 +1,13 @@
+{
+  "name": "ragtriage",
+  "version": "0.1.0",
+  "description": "Find out why your RAG pipeline answered wrong: a diagnosis skill plus the ragtriage MCP server.",
+  "author": { "name": "İlker Çelebi", "url": "https://github.com/ilkerdevai" },
+  "homepage": "https://github.com/ilkerdevai/ragtriage",
+  "repository": "https://github.com/ilkerdevai/ragtriage",
+  "license": "MIT",
+  "keywords": ["rag", "llm", "evaluation", "debugging", "retrieval"],
+  "mcpServers": {
+    "ragtriage": { "command": "ragtriage", "args": ["mcp"] }
+  }
+}

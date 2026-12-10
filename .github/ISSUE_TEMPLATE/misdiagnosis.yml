@@ -1,0 +1,29 @@
+name: Misdiagnosis
+description: ragtriage assigned the wrong root cause to a case
+labels: [misdiagnosis]
+body:
+  - type: textarea
+    id: trace
+    attributes:
+      label: Trace
+      description: The JSON record (question, answer, expected_answer, retrieved). Anonymise as needed.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: corpus
+    attributes:
+      label: Relevant corpus chunks
+      render: json
+  - type: input
+    id: got
+    attributes:
+      label: ragtriage said
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Actual root cause
+    validations:
+      required: true

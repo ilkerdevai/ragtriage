@@ -1,0 +1,39 @@
+# Contributing to ragtriage
+
+Thanks for helping make RAG failures easier to fix.
+
+## Development setup
+
+```bash
+git clone https://github.com/ilkerdevai/ragtriage
+cd ragtriage
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+## Before you open a pull request
+
+```bash
+ruff check . && ruff format --check .
+mypy
+pytest
+```
+
+All three run in CI on Linux, macOS and Windows.
+
+## Reporting a misdiagnosis
+
+The most valuable contribution is a case ragtriage gets wrong. Please include:
+
+1. The trace (question, answer, expected answer, retrieved chunks), anonymised if needed.
+2. The relevant corpus chunks.
+3. What ragtriage said, and what you believe the real root cause is.
+
+A failing test in `tests/test_diagnose.py` is even better.
+
+## Adding a root cause
+
+1. Define it in `src/ragtriage/causes.py` with a stage, a one-line summary and concrete fixes.
+2. Add the decision rule in `src/ragtriage/diagnose.py`, with an explanation that names the chunks involved.
+3. Add a demo case to `src/ragtriage/demo/` and update the expected mapping in the tests.
+4. Document it in the README table and `skills/diagnose-rag/references/fix-playbook.md`.

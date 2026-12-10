@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-11
+
+### Added
+- Root-cause diagnosis for wrong RAG answers across ingestion, chunking, retrieval, ranking and generation.
+- Corpus-aware analysis: missing evidence, chunk-boundary splits and BM25-backed retrieval checks.
+- CLI with terminal, Markdown, JSON and HTML reports, `--fail-under` for CI and a built-in demo.
+- Python API (`triage`, `TraceRecorder`, `export_corpus`) that reads RAGAS, LangChain and LlamaIndex data.
+- Optional LLM judge for any OpenAI-compatible endpoint.
+- HTTP API (`ragtriage serve`) and Dockerfile.
+- MCP server (`ragtriage mcp`), Claude skill and Claude Code plugin.
+- GitHub Action with job summary, outputs and accuracy gate.
+
+[0.1.0]: https://github.com/ilkerdevai/ragtriage/releases/tag/v0.1.0
