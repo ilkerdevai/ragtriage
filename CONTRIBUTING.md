@@ -11,6 +11,12 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
+## How pull requests are merged
+
+`main` is protected. A pull request can only be merged after the CI checks pass and the
+maintainer approves it. Workflows from first-time and outside contributors run only after the
+maintainer approves them.
+
 ## Before you open a pull request
 
 ```bash
