@@ -42,6 +42,12 @@ def test_unsupported_numbers():
         "The documentation doesn't specify how long logs are kept.",
         "This is not mentioned in the provided context.",
         "There is not enough information to answer.",
+        "I'm sorry, but I don't have information about that.",
+        "I do not have access to that information.",
+        "The documents don't say.",
+        "The context does not address this question.",
+        "I'm not able to find an answer in the provided context.",
+        "I couldn't locate anything about this.",
         "",
     ],
 )
@@ -49,7 +55,14 @@ def test_refusals(answer):
     assert is_refusal(answer)
 
 
-@pytest.mark.parametrize("answer", ["Audit logs are kept for 400 days.", "No, it is not possible."])
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "Audit logs are kept for 400 days.",
+        "No, it is not possible.",
+        "You don't have to rotate keys; they rotate every 90 days.",
+    ],
+)
 def test_non_refusals(answer):
     assert not is_refusal(answer)
 

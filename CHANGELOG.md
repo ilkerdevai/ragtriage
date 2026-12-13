@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- More common refusal phrasings are recognised as refusals ("I don't have information about that", "I do not have access to that information", "The documents don't say", "I couldn't locate anything"), so a refused answer is no longer misread as a wrong one.
+
 ## [0.1.4] - 2026-12-11
 
 ### Changed
