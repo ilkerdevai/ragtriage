@@ -36,7 +36,12 @@ REFUSAL_PATTERNS = re.compile(
     r"|no (information|mention|details?) (about|on|regarding|is|was)"
     r"|not enough (information|context)"
     r"|unable to (answer|find|determine)"
-    r"|insufficient (information|context))",
+    r"|insufficient (information|context)"
+    r"|(do not|don't) have (enough |any |access to (that |this |the )?|the )?(information|context|details|data)"
+    r"|(not able|unable) to (answer|find|locate|determine)"
+    r"|(could not|couldn't) locate"
+    r"|(documents?|docs|documentation|context|passages?|sources?) (do|does)(n't| not) (say|address)"
+    r"|no relevant (information|context|details))",
     re.IGNORECASE,
 )
 
